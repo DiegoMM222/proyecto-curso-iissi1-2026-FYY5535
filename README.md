@@ -724,44 +724,45 @@ A partir de la transformación del diagrama de clases UML al modelo relacional, 
    FK(institucionId)/Institucion
 5. Yacimiento(yacimientoId, nombre, localizacion, descripcion)
    PK(yacimientoId)
-6. Campana(campañaId, fechaInicio, fechaFin, objetivos, estadoCampaña)
+6. Campana(campañaId, fechaInicio, fechaFin, objetivos, estadoCampaña, yacimientoId)
    PK(campañaId)
-7. ParticipacionCampaña(usuarioId, campañaId)
+   FK(yacimientoId)/yacimiento
+8. ParticipacionCampaña(usuarioId, campañaId)
    PK(usuarioId, campañaId)
    FK(usuarioId)/Usuario
    FK(campañaId)/Campana
-8. Excavacion(excavacionId, localizacionConcreta, fechaIntervencionInicio, fechaIntervencionFinal, campañaId)
+9. Excavacion(excavacionId, localizacionConcreta, fechaIntervencionInicio, fechaIntervencionFinal, campañaId)
    PK(excavacionId)
    FK(campañaId)/Campana
-9. MaterialExcavacion(materialId, descripcion, cantidadDisponibles, excavacionId)
+10. MaterialExcavacion(materialId, descripcion, cantidadDisponibles, excavacionId)
    PK(materialId)
    FK(excavacionId)/Excavacion
-10. Hallazgo(hallazgoId, fechaDescubrimiento, contextoOriginal, excavacionId)
+11. Hallazgo(hallazgoId, fechaDescubrimiento, contextoOriginal, excavacionId)
    PK(hallazgoId)
    FK(excavacionId)
-11. RestoOseo(restoId, descripcion, ubicacionActual, estadoConservacion, numeroCatalogo, hallazgoId, almacenId)
+12. RestoOseo(restoId, descripcion, ubicacionActual, estadoConservacion, numeroCatalogo, hallazgoId, almacenId)
    PK(restoId)
    FK(hallazgoId)/Hallazgo
    FK(almacenId)/Almacen
-12. ClasificacionTaxonomica(taxonomiaId, nivelTaxonomico, estadoIdentificacion, restoId)
+13. ClasificacionTaxonomica(taxonomiaId, nivelTaxonomico, estadoIdentificacion, restoId)
    PK(taxonomiaId)  
    FK(restoId)/RestoOseo
-13. Patologia(patologiaId, descripcion, localizacionAnatomica, restoId)
+14. Patologia(patologiaId, descripcion, localizacionAnatomica, restoId)
    PK(patologiaId)
    FK(restoId)/RestoOseo
-14. medicionBiometrica(medicionId, longitud, altura, datosMetricos, restoId)
+15. medicionBiometrica(medicionId, longitud, altura, datosMetricos, restoId)
    PK(medicionId)
    FK(restoId)/RestoOseo
-15. Almacen(almacenId, localizacion, museoId)
+16. Almacen(almacenId, localizacion, museoId)
    PK(almacenId)
    FK(museoId)/Museo
-16. MovimientoAlmacen(movimientoId, fechaEntrada, fechaSalida, descripcionMovimiento, restoId, almacenId)
+17. MovimientoAlmacen(movimientoId, fechaEntrada, fechaSalida, descripcionMovimiento, restoId, almacenId)
    PK(movimientoId)
    FK(restoId)/RestoOseo
    FK(almacenId)/Almacen
-17. Exposicion(exposicionId, nombre, fechaInicio, fechaFin, estadoExposicion)
+18. Exposicion(exposicionId, nombre, fechaInicio, fechaFin, estadoExposicion)
    PK(exposicionId)
-18. Exposicion_RestoOseo(exposicionId, restoId)
+19. Exposicion_RestoOseo(exposicionId, restoId)
    PK(exposicionId, restoId)
    FK(exposicionId)/Exposicion
    FK(restoId)/RestoOseo
