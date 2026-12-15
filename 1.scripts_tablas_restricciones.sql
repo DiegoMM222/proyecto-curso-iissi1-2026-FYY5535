@@ -48,6 +48,7 @@ CREATE TABLE Campana(
 	fechaFin DATE,
 	objetivos TEXT,
 	estadoCampaña ENUM('Activa', 'Finalizada') NOT NULL,
+	yacimientoId INT NOT NULL,
 	PRIMARY KEY(campañaId),
 	FOREIGN KEY(yacimientoId)
 		REFERENCES yacimiento(yacimientoId),
