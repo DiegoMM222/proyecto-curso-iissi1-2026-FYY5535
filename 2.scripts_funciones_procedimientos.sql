@@ -58,33 +58,22 @@ BEGIN
 	RETURN CAST(p_valor AS DECIMAL(10,3)) > 0;
 END//
 
-CREATE OR REPLACE FUNCTION fn_dni_valido(p_dni VARCHAR(9))
+CREATE OR REPLACE FUNCTION fn_dni_formato(p_dni VARCHAR(9))
 RETURNS BOOLEAN
 DETERMINISTIC
 BEGIN
-	DECLARE v_letras CHAR(23) DEFAULT 'TRWAGMYFPDXBNJZSQVHLCKE';
-	DECLARE v_numero VARCHAR(8);
-	DECLARE v_dni VARCHAR(9);
-
 	IF p_dni IS NULL THEN
 		RETURN FALSE;
 	END IF;
 
-	SET v_dni = UPPER(p_dni);
-
-	IF v_dni REGEXP '^[0-9]{8}[A-Z]$' THEN
-		SET v_numero = SUBSTRING(v_dni, 1, 8);
-	ELSEIF v_dni REGEXP '^[XYZ][0-9]{7}[A-Z]$' THEN
-		SET v_numero = CONCAT(
-			CASE SUBSTRING(v_dni, 1, 1) WHEN 'X' THEN '0' WHEN 'Y' THEN '1' ELSE '2' END,
-			SUBSTRING(v_dni, 2, 7));
+	IF UPPER(p_dni) REGEXP '^[0-9]{8}[A-Z]$' THEN
+		RETURN TRUE;
 	ELSE
 		RETURN FALSE;
 	END IF;
-
-	RETURN SUBSTRING(v_letras, (CAST(v_numero AS UNSIGNED) MOD 23) + 1, 1) = RIGHT(v_dni, 1);
 END//
 
+	
 CREATE OR REPLACE PROCEDURE sp_validar_fechas_excavacion(
 	IN p_campaniaId INT,
 	IN p_inicio DATE,
