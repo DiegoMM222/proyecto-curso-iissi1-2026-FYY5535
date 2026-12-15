@@ -1,4 +1,4 @@
-# Título Proyecto
+# PaleontologíaDB
 
 ## Miembros del grupo L5-AM-2
 
