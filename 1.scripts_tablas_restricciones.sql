@@ -1,6 +1,6 @@
 CREATE TABLE Institucion(
 	institucionId INT NOT NULL,
-	nombre VARCHAR(20),
+	nombre VARCHAR(150),
 	telefono INT,
 	PRIMARY KEY(institucionId),
 	UNIQUE(nombre, telefono)
