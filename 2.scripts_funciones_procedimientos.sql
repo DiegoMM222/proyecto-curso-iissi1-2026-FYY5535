@@ -37,7 +37,7 @@ BEGIN
 	DECLARE v_dias INT DEFAULT NULL;
 
 	SELECT DATEDIFF(COALESCE(fechaFin, CURDATE()), fechaInicio) INTO v_dias
-	FROM Campaña
+	FROM Campana
 	WHERE campañaId = p_campaniaId;
 
 	RETURN v_dias;
@@ -80,7 +80,7 @@ BEGIN
 	DECLARE v_campFin DATE;
 
 	SELECT fechaInicio, fechaFin INTO v_campInicio, v_campFin
-	FROM Campaña
+	FROM Campana
 	WHERE campañaId = p_campaniaId;
 
 	IF p_fin IS NOT NULL AND p_fin < p_inicio THEN
@@ -107,9 +107,9 @@ BEGIN
 	DECLARE v_excFin DATE;
 	DECLARE v_campInicio DATE;
 
-	SELECT e.fechaIntervencionFinal, c.fechaInicio INTO v_excFin, v_campInicio
+	SELECT e.fechaIntervencionFin, c.fechaInicio INTO v_excFin, v_campInicio
 	FROM Excavacion e
-	JOIN Campaña c ON c.campañaId = e.campañaId
+	JOIN Campana c ON c.campañaId = e.campañaId
 	WHERE e.excavacionId = p_excavacionId;
 
 	IF p_fecha > CURDATE() THEN
@@ -200,7 +200,7 @@ CREATE OR REPLACE PROCEDURE sp_actualizar_stock_material(
 BEGIN
 	DECLARE v_actual INT DEFAULT NULL;
 
-	SELECT cantidadDisponibles INTO v_actual
+	SELECT cantidadDisponible INTO v_actual
 	FROM MaterialExcavacion
 	WHERE materialId = p_materialId;
 
@@ -214,7 +214,7 @@ BEGIN
 	END IF;
 
 	UPDATE MaterialExcavacion
-	SET cantidadDisponibles = COALESCE(cantidadDisponibles, 0) + p_variacion
+	SET cantidadDisponible = COALESCE(cantidadDisponible, 0) + p_variacion
 	WHERE materialId = p_materialId;
 END//
 
@@ -226,7 +226,7 @@ BEGIN
 	DECLARE v_inicio DATE DEFAULT NULL;
 
 	SELECT fechaInicio INTO v_inicio
-	FROM Campaña
+	FROM Campana
 	WHERE campañaId = p_campaniaId;
 
 	IF v_inicio IS NULL THEN
@@ -238,7 +238,7 @@ BEGIN
 			SET MESSAGE_TEXT = 'La fecha de fin de la campaña no puede ser anterior a su inicio.';
 	END IF;
 
-	UPDATE Campaña
+	UPDATE Campana
 	SET fechaFin = p_fechaFin,
 	    estadoCampaña = 'Finalizada'
 	WHERE campañaId = p_campaniaId;
