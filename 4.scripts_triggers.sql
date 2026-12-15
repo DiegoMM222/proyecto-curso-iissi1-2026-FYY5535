@@ -35,6 +35,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_excavacion_fechas_bu
 BEFORE UPDATE ON Excavacion
 FOR EACH ROW
@@ -70,6 +71,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_hallazgos_fecha_in
 BEFORE INSERT ON Hallazgo
 FOR EACH ROW
@@ -99,6 +101,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_hallazgos_fecha_up
 BEFORE UPDATE ON Hallazgo
 FOR EACH ROW
@@ -128,6 +131,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_restooseo_ubicacion
 BEFORE UPDATE ON RestoOseo
 FOR EACH ROW
@@ -141,7 +145,9 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'La nueva ubicación coincide con la ubicación vigente actual';
     END IF;
+END//
 
+DELIMITER //
 CREATE TRIGGER trg_exposicion_coherencia_in
 BEFORE INSERT ON Exposicion
 FOR EACH ROW
@@ -164,6 +170,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_exposicion_coherencia_up
 BEFORE UPDATE ON Exposicion
 FOR EACH ROW
@@ -186,6 +193,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_medicion_biometrica_bi
 BEFORE INSERT ON MedicionBiometrica
 FOR EACH ROW
@@ -209,6 +217,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_medicion_biometrica_bu
 BEFORE UPDATE ON MedicionBiometrica
 FOR EACH ROW
@@ -236,7 +245,7 @@ BEGIN
     END IF;
 END//
 
-
+DELIMITER //
 CREATE TRIGGER trg_material_excavacion_bi
 BEFORE INSERT ON MaterialExcavacion
 FOR EACH ROW
@@ -247,6 +256,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_material_excavacion_bu
 BEFORE UPDATE ON MaterialExcavacion
 FOR EACH ROW
@@ -257,7 +267,7 @@ BEGIN
     END IF;
 END//
 
-
+DELIMITER //
 CREATE TRIGGER trg_usuario_identificacion_bi
 BEFORE INSERT ON Usuario
 FOR EACH ROW
@@ -273,6 +283,7 @@ BEGIN
     END IF;
 END//
 
+DELIMITER //
 CREATE TRIGGER trg_usuario_identificacion_bu
 BEFORE UPDATE ON Usuario
 FOR EACH ROW
