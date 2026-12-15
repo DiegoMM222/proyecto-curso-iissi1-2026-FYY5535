@@ -773,25 +773,68 @@ A partir de la transformación del diagrama de clases UML al modelo relacional, 
 - En las asociaciones 1:0..1 se introduce la clave primaria de la entidad de multiplicidad 1 en la de multiplicidad 0..1 como clave ajena
 - En las asociaciones *:* se crean nuevas relaciones cuya clave primaria son las claves primarias de las entidades que forman la asociacion
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
+### 8. Matriz de trazabilidad MC/SQL
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
+* Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
+* Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3.
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+| Elemento SQL | Personal | Institución | Museo | Empresa | Yacimiento | Campaña | Excavación | Hallazgo | RestoÓseo | ClasificaciónTaxonómica | Patología | MediciónBiométrica | MaterialExcavacion | Almacén | MovimientoAlmacén | Exposición | MontajeEstructural | Personal–Institución | Personal–Campaña | Yacimiento–Campaña | Empresa–Campaña | Campaña–Excavación | Excavación–MaterialExcavacion | Excavación–Hallazgo | Hallazgo–RestoÓseo | RestoÓseo–ClasificaciónTaxonómica | RestoÓseo–Patología | RestoÓseo–MediciónBiométrica | RestoÓseo–Almacén | MovimientoAlmacén–Almacén | MovimientoAlmacén–RestoÓseo | Exposición–RestoÓseo | Exposición–MontajeEstructural | MontajeEstructural–RestoÓseo | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | R13 | R14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TABLA-1: Institucion | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| TABLA-2: Museo | | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| TABLA-3: Empresa | | | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| TABLA-4: Usuario | X | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | X | X | | | | | | | | | | | | |
+| TABLA-5: Yacimiento | | | | | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| TABLA-6: Campana | | | | | | X | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | X | | | | | X | | | | | | | | |
+| TABLA-7: ParticipacionCampana | X | | | | | X | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| TABLA-8: Excavacion | | | | | | X | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | X | | | | | | X | | | | | | | |
+| TABLA-9: MaterialExcavacion | | | | | | | X | | | | | | X | | | | | | | | | | X | | | | | | | | | | | | X | | | | | | | X | | | | | | |
+| TABLA-10: Hallazgo | | | | | | | X | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | X | | | | | | | | | | | X | |
+| TABLA-11: Almacen | | | X | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| TABLA-12: RestoOseo | | | | | | | | X | X | | | | | X | | | | | | | | | | | X | | | | X | | | | | | X | | | | | | | | X | X | | | | |
+| TABLA-13: ClasificacionTaxonomica | | | | | | | | | X | X | | | | | | | | | | | | | | | | X | | | | | | | | | X | | | | | | | | | | | | X | |
+| TABLA-14: Patologia | | | | | | | | | X | | X | | | | | | | | | | | | | | | | X | | | | | | | | X | | | | | | | | | | | | | |
+| TABLA-15: MedicionBiometrica | | | | | | | | | X | | | X | | | | | | | | | | | | | | | | X | | | | | | | X | | | | | | | | | | | | | X |
+| TABLA-16: MovimientoAlmacen | | | | | | | | | X | | | | | X | X | | | | | | | | | | | | | | X | X | X | | | | X | | | | X | | | | | X | | | | |
+| TABLA-17: Exposicion | | | X | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | X | | | X | | | | | | | | | | |
+| TABLA-18: Exposicion_RestoOseo | | | | | | | | | X | | | | | | | X | | | | | | | | | | | | | | | | X | | | | X | | | | | | | | | | | | |
+| TRIG-1: trg_excavacion_fechas_bi | | | | | | X | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | X | | | | | | | |
+| TRIG-2: trg_excavacion_fechas_bu | | | | | | X | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | X | | | | | | | |
+| TRIG-3: trg_hallazgos_fecha_in | | | | | | X | X | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | X | |
+| TRIG-4: trg_hallazgos_fecha_up | | | | | | X | X | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | X | |
+| TRIG-5: trg_restooseo_ubicacion | | | | | | | | | X | | | | | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | X | | | | |
+| TRIG-6: trg_exposicion_coherencia_in | | | X | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | |
+| TRIG-7: trg_exposicion_coherencia_up | | | X | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | |
+| TRIG-8: trg_medicion_biometrica_bi | | | | | | | | | X | | | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | X |
+| TRIG-9: trg_medicion_biometrica_bu | | | | | | | | | X | | | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | X |
+| TRIG-10: trg_material_excavacion_bi | | | | | | | X | | | | | | X | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | X | | | | | |
+| TRIG-11: trg_material_excavacion_bu | | | | | | | X | | | | | | X | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | X | | | | | |
+| TRIG-12: trg_usuario_identificacion_bi | X | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | X | X | | | | | | | | | | | | |
+| TRIG-13: trg_usuario_identificacion_bu | X | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | X | X | | | | | | | | | | | | |
+| CONST-1: PRIMARY KEY | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | X | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-2: UNIQUE nombre Institucion | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-3: UNIQUE dni Usuario | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | X | | | | | | | | | | | | |
+| CONST-4: CHECK fechas Campana | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | |
+| CONST-5: CHECK fechas Excavacion | | | | | | X | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | X | | | | | | | |
+| CONST-6: CHECK cantidad MaterialExcavacion | | | | | | | X | | | | | | X | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | X | | | | | |
+| CONST-7: UNIQUE numeroCatalogo | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | |
+| CONST-8: CHECK dimensiones MedicionBiometrica | | | | | | | | | X | | | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | X |
+| CONST-9: CHECK fechas MovimientoAlmacen | | | | | | | | | X | | | | | X | X | | | | | | | | | | | | | | X | X | X | | | | | | | | | X | | | | | X | | | | |
+| CONST-10: CHECK fechas Exposicion | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | |
+| CONST-11: FOREIGN KEY Museo | | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-12: FOREIGN KEY Empresa | | X | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-13: FOREIGN KEY Usuario | X | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-14: FOREIGN KEY ParticipacionCampana | X | | | | | X | | | | | | | | | | | | | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-15: FOREIGN KEY Excavacion | | | | | | X | X | | | | | | | | | | | | | | | X | | | | | | | | | | | | | X | | | | | | X | | | | | | | |
+| CONST-16: FOREIGN KEY MaterialExcavacion | | | | | | | X | | | | | | X | | | | | | | | | | X | | | | | | | | | | | | X | | | | | | | X | | | | | | |
+| CONST-17: FOREIGN KEY Hallazgo | | | | | | | X | X | | | | | | | | | | | | | | | | X | | | | | | | | | | | X | | | | | | | | | | | | X | |
+| CONST-18: FOREIGN KEY Almacen | | | X | | | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-19: FOREIGN KEY RestoOseo | | | | | | | | X | X | | | | | X | | | | | | | | | | | X | | | | X | | | | | | X | | | | | | | | | X | | | | |
+| CONST-20: FOREIGN KEY ClasificacionTaxonomica | | | | | | | | | X | X | | | | | | | | | | | | | | | | X | | | | | | | | | X | | | | | | | | | | | | X | |
+| CONST-21: FOREIGN KEY Patologia | | | | | | | | | X | | X | | | | | | | | | | | | | | | | X | | | | | | | | X | | | | | | | | | | | | | |
+| CONST-22: FOREIGN KEY MedicionBiometrica | | | | | | | | | X | | | X | | | | | | | | | | | | | | | | X | | | | | | | X | | | | | | | | | | | | | X |
+| CONST-23: FOREIGN KEY MovimientoAlmacen | | | | | | | | | X | | | | | X | X | | | | | | | | | | | | | | X | X | X | | | | X | | | | | X | | | | | X | | | | |
+| CONST-24: FOREIGN KEY Exposicion_RestoOseo | | | | | | | | | X | | | | | | | X | | | | | | | | | | | | | | | | X | | | | X | | | | | | | | | | | | | |
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
