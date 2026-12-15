@@ -225,11 +225,6 @@ BEGIN
     DECLARE v_lon DECIMAL(12,4);
     DECLARE v_alt DECIMAL(12,4);
 
-    IF NEW.restoId <> OLD.restoId THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'No se puede reasignar una medición biométrica a otro resto';
-    END IF;
-
     IF NEW.longitud IS NULL OR TRIM(NEW.longitud) = ''
        OR NEW.altura IS NULL OR TRIM(NEW.altura) = '' THEN
         SIGNAL SQLSTATE '45000'
