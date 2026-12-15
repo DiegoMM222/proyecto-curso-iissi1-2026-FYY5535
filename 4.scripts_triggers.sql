@@ -5,7 +5,7 @@ CREATE OR REPLACE TRIGGER trg_excavacion_bi
 BEFORE INSERT ON Excavacion
 FOR EACH ROW
 BEGIN
-	CALL sp_validar_fechas_excavacion(NEW.campañaId, NEW.fechaIntervencionInicio, NEW.fechaIntervencionFinal);
+	CALL sp_validar_fechas_excavacion(NEW.campañaId, NEW.fechaIntervencionInicio, NEW.fechaIntervencionFin);
 END//
 
 -- Valida las fechas de la excavación con el procedimiento al modificar.
@@ -13,7 +13,7 @@ CREATE OR REPLACE TRIGGER trg_excavacion_bu
 BEFORE UPDATE ON Excavacion
 FOR EACH ROW
 BEGIN
-	CALL sp_validar_fechas_excavacion(NEW.campañaId, NEW.fechaIntervencionInicio, NEW.fechaIntervencionFinal);
+	CALL sp_validar_fechas_excavacion(NEW.campañaId, NEW.fechaIntervencionInicio, NEW.fechaIntervencionFin);
 END//
 
 -- Valida la fecha del hallazgo con el procedimiento al insertar.
@@ -34,7 +34,7 @@ END//
 
 -- Impide que una campaña termine antes de empezar al insertar.
 CREATE OR REPLACE TRIGGER trg_campania_bi
-BEFORE INSERT ON Campaña
+BEFORE INSERT ON Campana
 FOR EACH ROW
 BEGIN
 	IF NEW.fechaFin IS NOT NULL AND NEW.fechaFin < NEW.fechaInicio THEN
@@ -45,7 +45,7 @@ END//
 
 -- Impide que una campaña termine antes de empezar al modificar.
 CREATE OR REPLACE TRIGGER trg_campania_bu
-BEFORE UPDATE ON Campaña
+BEFORE UPDATE ON Campana
 FOR EACH ROW
 BEGIN
 	IF NEW.fechaFin IS NOT NULL AND NEW.fechaFin < NEW.fechaInicio THEN
@@ -99,7 +99,7 @@ CREATE OR REPLACE TRIGGER trg_material_bi
 BEFORE INSERT ON MaterialExcavacion
 FOR EACH ROW
 BEGIN
-	IF NEW.cantidadDisponibles < 0 THEN
+	IF NEW.cantidadDisponible < 0 THEN
 		SIGNAL SQLSTATE '45000'
 			SET MESSAGE_TEXT = 'La cantidad disponible no puede ser negativa.';
 	END IF;
@@ -110,7 +110,7 @@ CREATE OR REPLACE TRIGGER trg_material_bu
 BEFORE UPDATE ON MaterialExcavacion
 FOR EACH ROW
 BEGIN
-	IF NEW.cantidadDisponibles < 0 THEN
+	IF NEW.cantidadDisponible < 0 THEN
 		SIGNAL SQLSTATE '45000'
 			SET MESSAGE_TEXT = 'La cantidad disponible no puede ser negativa.';
 	END IF;
