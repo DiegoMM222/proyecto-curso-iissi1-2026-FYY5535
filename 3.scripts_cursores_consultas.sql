@@ -1,7 +1,3 @@
--- ============================================================
--- CONSULTAS SENCILLAS (versión simplificada)
--- ============================================================
-
 -- Valores que usan algunas consultas (cámbialos para probar otros datos)
 SET @yacimientoId = 1;
 SET @campaniaId   = 3;
