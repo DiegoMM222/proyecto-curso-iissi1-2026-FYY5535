@@ -25,14 +25,14 @@ INSERT INTO Yacimiento (yacimientoId, nombre, localizacion, descripcion) VALUES
 	(2, 'Riodeva Sur', 'Teruel, España', 'Arcillas y areniscas fluviales del Jurásico Superior ricas en dinosaurios saurópodos.'),
 	(3, 'Cerro del Dragón', 'Neuquén, Argentina', 'Formación de areniscas rojas del Cretácico Superior con grandes dinosaurios.');
 
-INSERT INTO Campaña (campañaId, fechaInicio, fechaFin, objetivos, estadoCampaña, yacimientoId) VALUES
+INSERT INTO Campana (campañaId, fechaInicio, fechaFin, objetivos, estadoCampaña, yacimientoId) VALUES
 	(1, '2024-06-01', '2024-09-15', 'Prospección inicial y localización de restos de ornitópodos.', 'Finalizada', 1),
 	(2, '2025-06-01', '2025-09-30', 'Ampliación de la zona excavada y recuperación de aves enantiornites.', 'Finalizada', 1),
 	(3, '2025-03-10', '2025-11-30', 'Estudio estratigráfico y extracción de saurópodos.', 'Finalizada', 2),
 	(4, '2026-09-01', NULL, 'Localización de titanosaurios y terópodos abelisáuridos.', 'Activa', 3),
 	(5, '2026-03-01', '2026-06-30', 'Segunda fase de extracción en el sector sur.', 'Finalizada', 2);
 
-INSERT INTO ParticipacionCampaña (usuarioId, campañaId) VALUES
+INSERT INTO ParticipacionCampana (usuarioId, campañaId) VALUES
 	(1, 1), (2, 1), (1, 2), (5, 2), (2, 3), (8, 3), (3, 3),
 	(8, 4), (3, 4), (1, 5), (2, 5);
 
@@ -126,11 +126,11 @@ INSERT INTO MedicionBiometrica (medicionId, longitud, altura, datosMetricos, res
 	(7, '95', '30', 'Escaneo 3D: craneo_1008.obj; tabla: craneo_1008.csv', 8),
 	(8, '130', '38', 'Tabla de medidas: fem_1010.csv', 10);
 
-INSERT INTO Exposicion (exposicionId, nombre, fechaInicio, fechaFin, estadoExposicion, museoId) VALUES
-	(1, 'Gigantes del Cretácico', '2025-04-01', '2026-03-31', 'Finalizada', 1),
-	(2, 'Reptiles y tortugas del Mesozoico', '2026-10-01', '2027-06-30', 'Activa', 2),
-	(3, 'Dinosaurios de la Patagonia', '2027-02-01', '2027-08-01', 'Planificada', 1),
-	(4, 'Fósiles de Las Hoyas y Riodeva', '2026-05-01', '2026-11-30', 'Suspendida', 2);
+INSERT INTO Exposicion (exposicionId, nombre, fechaInicio, fechaFin, estadoExposicion) VALUES
+	(1, 'Gigantes del Cretácico', '2025-04-01', '2026-03-31', 'Finalizada'),
+	(2, 'Reptiles y tortugas del Mesozoico', '2026-10-01', '2027-06-30', 'Activa'),
+	(3, 'Dinosaurios de la Patagonia', '2027-02-01', '2027-08-01', 'Planificada'),
+	(4, 'Fósiles de Las Hoyas y Riodeva', '2026-05-01', '2026-11-30', 'Suspendida');
 
 INSERT INTO Exposicion_RestoOseo (exposicionId, restoId) VALUES
 	(1, 1), (1, 2), (1, 3),
