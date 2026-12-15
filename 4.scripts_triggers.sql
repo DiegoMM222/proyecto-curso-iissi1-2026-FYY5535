@@ -15,7 +15,7 @@ BEGIN
 
     SELECT fechaInicio, fechaFin
     INTO v_ini_camp, v_fin_camp
-    FROM Campaña
+    FROM Campana
     WHERE campañaId = NEW.campañaId;
 
     IF NEW.fechaIntervencionInicio < v_ini_camp THEN
@@ -51,7 +51,7 @@ BEGIN
 
     SELECT fechaInicio, fechaFin
     INTO v_ini_camp, v_fin_camp
-    FROM Campaña
+    FROM Campana
     WHERE campañaId = NEW.campañaId;
 
     IF NEW.fechaIntervencionInicio < v_ini_camp THEN
@@ -87,7 +87,7 @@ BEGIN
     SELECT c.fechaInicio, c.fechaFin
     INTO v_ini_camp, v_fin_camp
     FROM Excavacion e
-    INNER JOIN Campaña c ON c.campañaId = e.campañaId
+    INNER JOIN Campana c ON c.campañaId = e.campañaId
     WHERE e.excavacionId = NEW.excavacionId;
 
     IF v_ini_camp IS NOT NULL AND NEW.fechaDescubrimiento < v_ini_camp THEN
@@ -117,7 +117,7 @@ BEGIN
     SELECT c.fechaInicio, c.fechaFin
     INTO v_ini_camp, v_fin_camp
     FROM Excavacion e
-    INNER JOIN Campaña c ON c.campañaId = e.campañaId
+    INNER JOIN Campana c ON c.campañaId = e.campañaId
     WHERE e.excavacionId = NEW.excavacionId;
 
     IF v_ini_camp IS NOT NULL AND NEW.fechaDescubrimiento < v_ini_camp THEN
