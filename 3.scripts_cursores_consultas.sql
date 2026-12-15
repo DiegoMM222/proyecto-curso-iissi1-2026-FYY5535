@@ -92,7 +92,7 @@ SELECT y.yacimientoId, y.nombre, y.localizacion, y.descripcion,
        COUNT(DISTINCT c.campañaId)    AS numCampañas,
        COUNT(DISTINCT e.excavacionId) AS numExcavaciones
 FROM Yacimiento y
-LEFT JOIN Campaña c    ON c.yacimientoId = y.yacimientoId
+LEFT JOIN Campana c    ON c.yacimientoId = y.yacimientoId
 LEFT JOIN Excavacion e ON e.campañaId = c.campañaId
 GROUP BY y.yacimientoId, y.nombre, y.localizacion, y.descripcion
 ORDER BY y.nombre;
@@ -100,17 +100,17 @@ ORDER BY y.nombre;
 SELECT c.campañaId, c.fechaInicio, c.fechaFin, c.estadoCampaña, c.objetivos,
        y.nombre AS yacimiento,
        GROUP_CONCAT(u.nombre ORDER BY u.nombre SEPARATOR ', ') AS participantes
-FROM Campaña c
+FROM Campana c
 JOIN Yacimiento y ON y.yacimientoId = c.yacimientoId
-LEFT JOIN ParticipacionCampaña p ON p.campañaId = c.campañaId
+LEFT JOIN ParticipacionCampana p ON p.campañaId = c.campañaId
 LEFT JOIN Usuario u ON u.usuarioId = p.usuarioId
 GROUP BY c.campañaId, c.fechaInicio, c.fechaFin, c.estadoCampaña, c.objetivos, y.nombre
 ORDER BY c.fechaInicio;
 
 SELECT DISTINCT u.usuarioId, u.nombre, u.perfilProfesional, c.campañaId
 FROM Yacimiento y
-JOIN Campaña c ON c.yacimientoId = y.yacimientoId
-JOIN ParticipacionCampaña p ON p.campañaId = c.campañaId
+JOIN Campana c ON c.yacimientoId = y.yacimientoId
+JOIN ParticipacionCampana p ON p.campañaId = c.campañaId
 JOIN Usuario u ON u.usuarioId = p.usuarioId
 WHERE y.yacimientoId = @yacimientoId
 ORDER BY u.nombre;
@@ -126,7 +126,7 @@ SELECT h.hallazgoId, h.fechaDescubrimiento, h.contextoOriginal,
        c.campañaId, e.excavacionId, e.localizacionConcreta
 FROM Hallazgo h
 JOIN Excavacion e ON e.excavacionId = h.excavacionId
-JOIN Campaña c    ON c.campañaId = e.campañaId
+JOIN Campana c    ON c.campañaId = e.campañaId
 JOIN Yacimiento y ON y.yacimientoId = c.yacimientoId
 ORDER BY y.nombre, h.fechaDescubrimiento;
 
@@ -168,7 +168,7 @@ SELECT i.institucionId, i.nombre, i.telefono,
 FROM Empresa em
 JOIN Institucion i ON i.institucionId = em.institucionId
 LEFT JOIN Usuario u ON u.institucionId = i.institucionId
-LEFT JOIN ParticipacionCampaña p ON p.usuarioId = u.usuarioId
+LEFT JOIN ParticipacionCampana p ON p.usuarioId = u.usuarioId
 GROUP BY i.institucionId, i.nombre, i.telefono
 ORDER BY i.nombre;
 
@@ -186,7 +186,7 @@ ORDER BY mt.cantidadDisponible;
 
 SELECT u.usuarioId, u.nombre, u.perfilProfesional
 FROM Excavacion e
-JOIN ParticipacionCampaña p ON p.campañaId = e.campañaId
+JOIN ParticipacionCampana p ON p.campañaId = e.campañaId
 JOIN Usuario u ON u.usuarioId = p.usuarioId
 WHERE e.excavacionId = @excavacionId
 ORDER BY u.nombre;
@@ -221,7 +221,7 @@ FROM RestoOseo r
 JOIN ClasificacionTaxonomica t ON t.restoId = r.restoId
 JOIN Hallazgo h   ON h.hallazgoId = r.hallazgoId
 JOIN Excavacion e ON e.excavacionId = h.excavacionId
-JOIN Campaña c    ON c.campañaId = e.campañaId
+JOIN Campana c    ON c.campañaId = e.campañaId
 JOIN Yacimiento y ON y.yacimientoId = c.yacimientoId
 WHERE t.nivelTaxonomico LIKE 'Dinosauria%'
   AND y.localizacion LIKE CONCAT('%', @paisRegion, '%')
@@ -241,7 +241,7 @@ FROM ClasificacionTaxonomica t
 JOIN RestoOseo r  ON r.restoId = t.restoId
 JOIN Hallazgo h   ON h.hallazgoId = r.hallazgoId
 JOIN Excavacion e ON e.excavacionId = h.excavacionId
-JOIN Campaña c    ON c.campañaId = e.campañaId
+JOIN Campana c    ON c.campañaId = e.campañaId
 JOIN Yacimiento y ON y.yacimientoId = c.yacimientoId
 WHERE t.nivelTaxonomico LIKE CONCAT('%', @especie, '%')
 ORDER BY r.numeroCatalogo;
@@ -249,7 +249,7 @@ ORDER BY r.numeroCatalogo;
 SELECT h.hallazgoId, h.fechaDescubrimiento, e.excavacionId, e.localizacionConcreta
 FROM Hallazgo h
 JOIN Excavacion e ON e.excavacionId = h.excavacionId
-JOIN Campaña c    ON c.campañaId = e.campañaId
+JOIN Campana c    ON c.campañaId = e.campañaId
 WHERE c.yacimientoId = @yacimientoId
   AND h.fechaDescubrimiento BETWEEN @desde AND @hasta
 ORDER BY h.fechaDescubrimiento;
