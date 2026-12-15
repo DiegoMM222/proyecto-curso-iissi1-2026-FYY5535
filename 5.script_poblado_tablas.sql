@@ -2,7 +2,7 @@ INSERT INTO Institucion (institucionId, nombre, telefono) VALUES
 	(1, 'Museo de Ciencias Naturales de Madrid', '914111328'),
 	(2, 'Museo de Paleontología de Teruel', '978000111'),
 	(3, 'Paleoservicios Ibéricos S.L.', '955123456'),
-	(4, 'GeoExcava Patagonia S.A.', '+54299112233');
+	(4, 'GeoExcava Patagonia S.A.', '299112233');
 
 INSERT INTO Museo (institucionId, colecciones, espaciosExpositivos) VALUES
 	(1, 'Vertebrados del Mesozoico, Paleobotánica ibérica', 'Sala Cretácico; Sala Jurásico; Galería de aves fósiles'),
