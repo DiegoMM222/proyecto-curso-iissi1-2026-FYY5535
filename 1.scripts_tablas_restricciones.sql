@@ -24,7 +24,7 @@ CREATE TABLE Empresa(
 	
 CREATE TABLE Usuario(
 	usuarioId INT NOT NULL,
-	nombre VARCHAR(20) NOT NULL,
+	nombre VARCHAR(50) NOT NULL,
 	dni VARCHAR(9) NOT NULL,
 	perfilProfesional ENUM('Paleontólogo de campo', 'Preparador paleontólogo', 'Conservador de colecciones', 'Investigador científico', 'Museógrafo', 'Administrador de la base de datos') NOT NULL,
 	institucionId INT NOT NULL,
