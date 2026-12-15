@@ -49,7 +49,9 @@ CREATE TABLE Campana(
 	objetivos TEXT,
 	estadoCampaña ENUM('Activa', 'Finalizada') NOT NULL,
 	PRIMARY KEY(campañaId),
-	CONSTRAINT fechaCampañaIncorrecta CHECK(fechaInicio < fechaFin AND fechaFin < CURDATE())
+	FOREIGN KEY(yacimientoId)
+		REFERENCES yacimiento(yacimientoId),
+	CONSTRAINT fechaCampañaIncorrecta CHECK(fechaInicio < fechaFin)
 	);
 	
 CREATE TABLE ParticipacionCampana(
@@ -70,8 +72,8 @@ CREATE TABLE Excavacion(
 	campañaId INT NOT NULL,
 	PRIMARY KEY(excavacionId),
 	FOREIGN KEY(campañaId)
-		REFERENCES campana(campañaId)
-	CONSTRAINT fechaExcavacionIncorrecta CHECK(fechaIntervencionInicio < fechaIntervencionFin AND fechaIntervencionFin < CURDATE())
+		REFERENCES campana(campañaId),
+	CONSTRAINT fechaExcavacionIncorrecta CHECK(fechaIntervencionInicio < fechaIntervencionFin)
 	);
 	
 
@@ -165,7 +167,7 @@ CREATE TABLE MovimientoAlmacen(
 		REFERENCES restooseo(restoId),
 	FOREIGN KEY(almacenId)
 		REFERENCES almacen(almacenId),
-	CONSTRAINT fechaMovimientoAlmacenIncorrecta CHECK(fechaEntrada < fechaSalida AND fechaSalida < CURDATE())
+	CONSTRAINT fechaMovimientoAlmacenIncorrecta CHECK(fechaEntrada < fechaSalida)
 	);
 	
 CREATE TABLE Exposicion(
